@@ -1,0 +1,34 @@
+# =============================================================================
+#  Line-ending policy
+#  Docmost is a Linux-targeted application built/deployed on Debian. We develop
+#  on Windows, so enforce LF everywhere to stop CRLF creeping into commits or
+#  the checked-out tree. `eol=lf` forces LF in the working directory on ALL
+#  platforms; `text=auto` lets git detect and normalize text vs binary.
+# =============================================================================
+* text=auto eol=lf
+
+# -----------------------------------------------------------------------------
+#  Windows-only scripts that genuinely require CRLF (none today; here for safety
+#  if any are ever added).
+# -----------------------------------------------------------------------------
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# -----------------------------------------------------------------------------
+#  Explicit binaries. `text=auto` already auto-detects these, but declaring them
+#  guarantees git never applies EOL conversion to binary content.
+# -----------------------------------------------------------------------------
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.svg   text
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.eot   binary
+*.pdf   binary
+*.mp4   binary
+*.webm  binary

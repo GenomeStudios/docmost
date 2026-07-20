@@ -32,11 +32,12 @@ lerna-debug.log*
 *.sublime-workspace
 
 # IDE - VSCode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+.vscode/
+
+# Local dev tooling (fork-only; not for upstream)
+.mcp.json
+.serena/
+.claude/
 
 .nx
 .nx/installation
