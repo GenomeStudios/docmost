@@ -161,6 +161,8 @@ const docmostCssResolver: CSSVariablesResolver = (theme) => ({
     // matching Button / Text usages.
     "--mantine-color-green-light-color": "#1B5E20",
     "--mantine-color-orange-light-color": "#a63508",
+    // Edit-mode cue: the line under the app header and the Editing button.
+    "--edit-mode-indicator-color": "var(--mantine-color-red-9)",
   },
   dark: {
     ...v8CssVariablesResolver(theme).dark,
@@ -169,6 +171,8 @@ const docmostCssResolver: CSSVariablesResolver = (theme) => ({
     // Mantine's dark placeholder (dark.3, about 2.8:1) fails WCAG AA 4.5:1.
     // #9a9a9a gives 4.83:1 on dark.6 popovers and 5.52:1 on the dark.7 body.
     "--mantine-color-placeholder": "#9a9a9a",
+    // Edit-mode cue: the line under the app header and the Editing button.
+    "--edit-mode-indicator-color": "var(--mantine-color-red-8)",
   },
 });
 
