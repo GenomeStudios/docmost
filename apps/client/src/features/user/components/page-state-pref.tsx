@@ -86,6 +86,16 @@ export function PageEditModeToggle({ pageId }: { pageId?: string }) {
   const currentMode =
     modes.find((mode) => mode.value === editMode) ?? modes[0];
 
+  // Editing wears the edit-mode indicator color; Viewing keeps the default look.
+  const editingStyle =
+    editMode === PageEditMode.Edit
+      ? {
+          color: "var(--mantine-color-white)",
+          backgroundColor: "var(--edit-mode-indicator-color)",
+          borderColor: "var(--edit-mode-indicator-color)",
+        }
+      : undefined;
+
   return (
     <Menu position="bottom-start" width={160}>
       <Menu.Target>
@@ -93,7 +103,8 @@ export function PageEditModeToggle({ pageId }: { pageId?: string }) {
           size="compact-sm"
           variant="default"
           className={classes.modeButton}
-          c="var(--mantine-color-dark-light-color)"
+          c={editingStyle ? undefined : "var(--mantine-color-dark-light-color)"}
+          style={editingStyle}
           leftSection={<currentMode.Icon size={16} />}
           rightSection={<IconChevronDown size={14} />}
         >

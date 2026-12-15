@@ -1,0 +1,26 @@
+/* ============================================================================
+   Edit-mode indicator
+
+   Starts on the app header's 1px bottom border, replacing it, and grows
+   downward from there, so the header's own interior is left untouched and
+   the line sits directly above the page header's Editing/Viewing menu.
+   ============================================================================ */
+
+.indicator {
+  position: fixed;
+  top: calc(var(--app-shell-header-height, 45px) - 1px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--edit-mode-indicator-color);
+
+  /* Above the app header (z-index 100), below dropdowns and modals. */
+  z-index: calc(var(--mantine-z-index-app, 100) + 1);
+  pointer-events: none;
+}
+
+@media print {
+  .indicator {
+    display: none;
+  }
+}

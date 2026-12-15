@@ -37,6 +37,7 @@ import { useGetSpaceBySlugQuery } from "@/features/space/queries/space-query.ts"
 import clsx from "clsx";
 import { currentPageEditModeAtom } from "@/features/editor/atoms/editor-atoms.ts";
 import { EmptyPageGetStarted } from "@/features/editor/components/empty-page/empty-page-get-started";
+import { EditModeIndicator } from "@/features/editor/components/edit-mode-indicator/edit-mode-indicator";
 import { AddCoverButton } from "@/features/page-cover/components/add-cover-button.tsx";
 import {
   AddPagePropertyButton,
@@ -123,6 +124,7 @@ export function FullEditor({
       className={classes.editor}
       data-below-toolbar={showToolbar || undefined}
     >
+      {editable && isEditMode && !isCheckingLock && <EditModeIndicator />}
       {showToolbar && !hasCover && (
         <div className={classes.toolbarSpacer} aria-hidden />
       )}
