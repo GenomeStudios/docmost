@@ -158,6 +158,7 @@ import EmojiCommand from "./emoji-command";
 import { countWords } from "alfaaz";
 import AutoJoiner from "@/features/editor/extensions/autojoiner.ts";
 import { BlockDrop } from "@/features/editor/extensions/drag-handle.ts";
+import { MoveBlockShortcuts } from "@/features/editor/extensions/move-block-shortcuts.ts";
 import { CleanStyles } from "@/features/editor/extensions/clean-styles.ts";
 
 const lowlight = createLowlight(common);
@@ -291,6 +292,7 @@ export const mainExtensions = [
   Typography,
   TrailingNode,
   BlockDrop,
+  MoveBlockShortcuts,
   TextStyle,
   Color,
   SlashCommand,
