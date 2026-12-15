@@ -42,3 +42,6 @@ lerna-debug.log*
 .nx
 .nx/installation
 .nx/cache
+docmost-up.bat
+docmost-down.bat
+podman/*
