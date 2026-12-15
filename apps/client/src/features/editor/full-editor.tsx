@@ -27,6 +27,7 @@ import {
   usePageEditLockSync,
   usePageEditMode,
 } from "@/ee/page-verification";
+import { useEditModeHotkeys } from "@/features/editor/hooks/use-edit-mode-hotkeys";
 import { useTranslation } from "react-i18next";
 import { IContributor } from "@/features/page/types/page.types.ts";
 import { PageEditMode } from "@/features/user/types/user.types.ts";
@@ -107,6 +108,7 @@ export function FullEditor({
   const isEditMode = editMode === PageEditMode.Edit;
 
   usePageEditLockSync(pageId);
+  useEditModeHotkeys(pageId, editable);
 
   // Apply the user's saved preference only once on initial load, not on every
   // page navigation — so the mode sticks across navigations within a session.
