@@ -11,7 +11,7 @@
   top: calc(var(--app-shell-header-height, 45px) - 1px);
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   background-color: var(--edit-mode-indicator-color);
 
   /* Above the app header (z-index 100), below dropdowns and modals. */
