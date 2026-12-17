@@ -100,6 +100,7 @@ export function FullEditor({
     user?.settings?.preferences?.pageEditMode ?? PageEditMode.Edit;
   const {
     editMode,
+    changeEditMode,
     isCheckingLock,
     verificationUnavailable,
     retryVerification,
@@ -108,7 +109,7 @@ export function FullEditor({
   const isEditMode = editMode === PageEditMode.Edit;
 
   usePageEditLockSync(pageId);
-  useEditModeHotkeys(pageId, editable);
+  useEditModeHotkeys(editable, editMode, changeEditMode);
 
   // Apply the user's saved preference only once on initial load, not on every
   // page navigation — so the mode sticks across navigations within a session.

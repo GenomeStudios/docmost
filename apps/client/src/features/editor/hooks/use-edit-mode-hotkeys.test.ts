@@ -9,24 +9,16 @@ import { useEditModeHotkeys } from "./use-edit-mode-hotkeys";
 // =============================================================================
 //  Fixtures
 //
-//  usePageEditMode is stubbed: the real one pulls in the whole app. The page
-//  is a small DOM with a sidebar, the main content area and a comments panel.
+//  The page is a small DOM with a sidebar, the main content area and a
+//  comments panel. changeEditMode records the mode each hotkey asks for.
 // =============================================================================
 
-const pageMode = vi.hoisted(() => ({
-  editMode: "read",
-  changeEditMode: vi.fn(),
-}));
-
-vi.mock("@/ee/page-verification/hooks/use-page-edit-mode", () => ({
-  usePageEditMode: () => pageMode,
-}));
+const changeEditMode = vi.fn();
 
 const { Edit, Read } = PageEditMode;
 const ctrl = { ctrlKey: true };
 
 function openPage(editMode: PageEditMode, editable = true) {
-  pageMode.editMode = editMode;
   document.body.innerHTML = `
     <nav><a id="tree-node" href="#">Page</a></nav>
     <main id="${MAIN_CONTENT_ID}">
@@ -37,7 +29,7 @@ function openPage(editMode: PageEditMode, editable = true) {
     </main>
     <aside><div contenteditable="true" id="comment-editor"></div></aside>
   `;
-  renderHook(() => useEditModeHotkeys("page-1", editable));
+  renderHook(() => useEditModeHotkeys(editable, editMode, changeEditMode));
 }
 
 // Dispatches a keydown on an element and reports whether it got past the
@@ -63,7 +55,7 @@ function press(
   return reachedTarget;
 }
 
-beforeEach(() => pageMode.changeEditMode.mockClear());
+beforeEach(() => changeEditMode.mockClear());
 
 afterEach(() => {
   cleanup();
@@ -80,8 +72,8 @@ describe("E", () => {
     press(null, "e");
     press("mode-menu", "e");
     press("read-only-text", "E"); // caps lock
-    expect(pageMode.changeEditMode).toHaveBeenCalledTimes(3);
-    expect(pageMode.changeEditMode).toHaveBeenCalledWith(Edit);
+    expect(changeEditMode).toHaveBeenCalledTimes(3);
+    expect(changeEditMode).toHaveBeenCalledWith(Edit);
   });
 
   it("leaves E to the sidebar, comments, text fields and editors", () => {
@@ -90,7 +82,7 @@ describe("E", () => {
     press("comment-editor", "e");
     press("search", "e");
     press("live-text", "e");
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 
   it("ignores E with a modifier or held down", () => {
@@ -98,7 +90,7 @@ describe("E", () => {
     press(null, "E", { shiftKey: true });
     press(null, "e", ctrl);
     press(null, "e", { repeat: true });
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 
   it("does nothing while Editing, or where the page cannot be edited", () => {
@@ -107,7 +99,7 @@ describe("E", () => {
     cleanup();
     openPage(Read, false);
     press(null, "e");
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 });
 
@@ -119,21 +111,21 @@ describe("Ctrl+Enter", () => {
   it("switches Editing to Viewing before the editor sees the key", () => {
     openPage(Edit);
     expect(press("live-text", "Enter", ctrl)).toBe(false);
-    expect(pageMode.changeEditMode).toHaveBeenCalledWith(Read);
+    expect(changeEditMode).toHaveBeenCalledWith(Read);
   });
 
   it("also works with Shift, and from the page outside the editor", () => {
     openPage(Edit);
     press("live-text", "Enter", { ctrlKey: true, shiftKey: true });
     press(null, "Enter", ctrl);
-    expect(pageMode.changeEditMode).toHaveBeenCalledTimes(2);
+    expect(changeEditMode).toHaveBeenCalledTimes(2);
   });
 
   it("leaves the comment editor and text fields their own Ctrl+Enter", () => {
     openPage(Edit);
     expect(press("comment-editor", "Enter", ctrl)).toBe(true);
     expect(press("search", "Enter", ctrl)).toBe(true);
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 
   it("leaves plain Enter and Alt+Ctrl+Enter alone", () => {
@@ -142,13 +134,13 @@ describe("Ctrl+Enter", () => {
     expect(press("live-text", "Enter", { ctrlKey: true, altKey: true })).toBe(
       true,
     );
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 
   it("does nothing while Viewing", () => {
     openPage(Read);
     expect(press(null, "Enter", ctrl)).toBe(true);
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 });
 
@@ -187,7 +179,7 @@ describe("in a real editor", () => {
   it("Ctrl+Enter submits, and adds no line break", () => {
     openEditor();
     typeInEditor(ctrl);
-    expect(pageMode.changeEditMode).toHaveBeenCalledWith(Read);
+    expect(changeEditMode).toHaveBeenCalledWith(Read);
     expect(hasSoftLineBreak()).toBe(false);
   });
 
@@ -195,6 +187,6 @@ describe("in a real editor", () => {
     openEditor();
     typeInEditor({ shiftKey: true });
     expect(hasSoftLineBreak()).toBe(true);
-    expect(pageMode.changeEditMode).not.toHaveBeenCalled();
+    expect(changeEditMode).not.toHaveBeenCalled();
   });
 });

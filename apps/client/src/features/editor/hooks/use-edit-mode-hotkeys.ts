@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { usePageEditMode } from "@/ee/page-verification/hooks/use-page-edit-mode";
 import { PageEditMode } from "@/features/user/types/user.types.ts";
 import { platformModifierKey } from "@/lib/utils.tsx";
 import { MAIN_CONTENT_ID } from "@/components/ui/skip-to-main.tsx";
@@ -11,8 +10,9 @@ import { MAIN_CONTENT_ID } from "@/components/ui/skip-to-main.tsx";
 //    Ctrl+Enter    Editing -> Viewing    (Cmd+Enter on macOS; Shift optional)
 //
 //  Docmost saves edits as you type, so there is nothing to submit: Ctrl+Enter
-//  ends the editing session. Both keys go through changeEditMode, so a
-//  verified page still asks for confirmation before it opens for editing.
+//  ends the editing session. FullEditor passes in the page's edit mode and
+//  its changeEditMode, so a verified page still asks for confirmation before
+//  it opens for editing.
 //
 //  One window listener in the capture phase sees every key press first,
 //  before the editor or anything else on the page can use or stop it. That
@@ -20,9 +20,11 @@ import { MAIN_CONTENT_ID } from "@/components/ui/skip-to-main.tsx";
 //  it into a line break (Shift+Enter still does that).
 // =============================================================================
 
-export function useEditModeHotkeys(pageId: string, editable: boolean) {
-  const { editMode, changeEditMode } = usePageEditMode(pageId);
-
+export function useEditModeHotkeys(
+  editable: boolean,
+  editMode: PageEditMode,
+  changeEditMode: (mode: PageEditMode) => void,
+) {
   useEffect(() => {
     if (!editable) return;
 
