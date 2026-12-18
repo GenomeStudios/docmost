@@ -3,6 +3,7 @@ import { EditableTemplateVariable } from "@/ee/template/components/template-vari
 import { StarterKit } from "@tiptap/starter-kit";
 import { TiptapDocument } from "@/features/editor/extensions/document";
 import { Code } from "@tiptap/extension-code";
+import { InlineCodeBackticks } from "@/features/editor/extensions/inline-code-backticks.ts";
 import { TextAlign } from "@tiptap/extension-text-align";
 import { TaskList } from "@tiptap/extension-list";
 import { CharacterCount, UndoRedo } from "@tiptap/extensions";
@@ -227,6 +228,7 @@ export const mainExtensions = [
       };
     },
   }),
+  InlineCodeBackticks,
   SharedStorage,
   Heading.configure({ translate: (label) => i18n.t(label) }),
   SectionAnchor,
