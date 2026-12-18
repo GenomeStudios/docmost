@@ -1,0 +1,59 @@
+/* ============================================================================
+   Inline code backticks (inline-code-backticks.ts)
+
+   Dimmed markdown borders drawn inside inline code while editing. They are
+   decorations, never document text, so they are never copied (the clipboard
+   is built from the document). They stay selectable on purpose: in Chrome a
+   user-select: none element inside editable text can break a selection
+   dragged across it, and highlighting them matches "backticks as text".
+   ============================================================================ */
+
+.inline-code-backtick {
+  opacity: 0.45;
+}
+
+/* Tight to the box's edge, like (`code`): each backtick takes most of the
+   box's side padding (calc(var(--mantine-spacing-xs) / 2) in code.css). */
+.inline-code-backtick-open {
+  margin-left: calc(2px - var(--mantine-spacing-xs) / 2);
+}
+
+.inline-code-backtick-close {
+  margin-right: calc(2px - var(--mantine-spacing-xs) / 2);
+}
+
+/* ============================================================================
+   The drawn caret at a backtick
+
+   At a backtick the browser's caret is hidden and this one is drawn at the
+   exact stop instead. It takes no width and blinks like the native caret.
+   ============================================================================ */
+
+.ProseMirror.inline-code-at-edge {
+  caret-color: transparent;
+}
+
+.inline-code-caret {
+  /* its own layer: before the box, the box's background would paint over it */
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: 0;
+  height: 1.15em;
+  margin-right: -1px;
+  vertical-align: text-bottom;
+  border-left: 1px solid currentColor;
+  pointer-events: none;
+  user-select: none;
+  animation: inline-code-caret-blink 1.06s steps(1) infinite;
+}
+
+.ProseMirror:not(.ProseMirror-focused) .inline-code-caret {
+  visibility: hidden;
+}
+
+@keyframes inline-code-caret-blink {
+  50% {
+    visibility: hidden;
+  }
+}
